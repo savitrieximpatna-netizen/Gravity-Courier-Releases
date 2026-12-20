@@ -2,8 +2,8 @@
 
 ## Artifact identity (locally checked)
 
-- [x] Uploaded APK size is 690,372 bytes.
-- [x] Uploaded APK SHA-256 matches `46D269D91F35645F0B31023590FBC14C1702CDF3D1C9542F134B85DAC039AC11`.
+- [x] Staged APK size is 690,372 bytes.
+- [x] Staged APK SHA-256 matches `46D269D91F35645F0B31023590FBC14C1702CDF3D1C9542F134B85DAC039AC11`.
 - [x] APK ZIP/CRC integrity test passed.
 - [x] APK manifest reports package `com.prashant.gravitycourier`, version `1.5.0`, version code `10`, min SDK 23 and target SDK 35.
 - [x] Previous Windows `apksigner` output reported v1 and v2 verification true and the expected signing certificate SHA-256; retain/review its META-INF warnings.
@@ -16,16 +16,17 @@
 - [ ] Third-party notices reviewed against the exact resolved dependencies; include every applicable license and notice.
 - [ ] Bitdefender scan completed on the exact staged APK with no threats detected.
 - [ ] Exact APK installed and launched on a clean compatible Android test device; manual gameplay smoke test passed.
-- [ ] Parent/guardian reviewed account eligibility, applicable local rules, and the public distribution decision.
+- [ ] Parent/guardian review of account eligibility, applicable local rules, and the public distribution decision completed and recorded.
 
 ## GitHub repository hygiene
 
-- [ ] Public repository target confirmed as `6108prashant108-boop/Gravity-Courier-Releases`.
-- [ ] Repository contains only README, release notes, publishing checklist, third-party notices, license texts and `.gitignore`.
-- [ ] Android source code, keystores, passwords, tokens, local build folders and private backups excluded.
-- [ ] OMNIA/ReelForge debug APKs and Gravity Rush files excluded.
-- [ ] Tag is `v1.5.0`.
-- [ ] APK and checksum are attached to the draft release, not committed to Git history.
+- [x] Public repository created under `savitrieximpatna-netizen/Gravity-Courier-Releases`.
+- [x] Metadata-only repository setup pushed to the `main` branch; APK, checksum, source code and signing keys were excluded from Git history by the publisher workflow.
+- [ ] Repository contents independently reviewed on GitHub against the exact seven-file allowlist in README.
+- [ ] Android source code, keystores, passwords, tokens, local build folders and private backups confirmed excluded from remote history.
+- [ ] OMNIA/ReelForge debug APKs and Gravity Rush files confirmed excluded.
+- [ ] Tag `v1.5.0` created after all required gates pass.
+- [ ] APK and checksum attached to the draft release, not committed to Git history.
 
 ## Draft review and final publication
 
