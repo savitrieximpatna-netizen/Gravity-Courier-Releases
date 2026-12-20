@@ -1,42 +1,74 @@
-# Gravity Courier — GitHub Release Kit 1.0.4
+# Gravity Courier — Android 1.5.0 release repository
 
-Prepared for the selected Primary GitHub account `6108prashant108-boop` and the `Gravity-Courier-Releases` repository.
+**Repository owner:** `savitrieximpatna-netizen`  
+**Repository:** [Gravity-Courier-Releases](https://github.com/savitrieximpatna-netizen/Gravity-Courier-Releases)  
+**Default branch:** `main`
 
-## What changed in 1.0.3
+## Current publication state
 
-- Added `THIRD-PARTY-NOTICES.md` and license texts for the preliminary APK-level findings.
-- Added a static APK inspection report.
-- Added an all-in-one PowerShell orchestrator for source/build discovery, dependency and asset inventory, Bitdefender UI handoff, ADB test, evidence logging and guarded GitHub draft creation.
-- Added a clean-device ADB install/launch test script that refuses to uninstall an existing game or overwrite its data.
-- Updated the public-draft script to carry notices/license texts into the repository and block public repository creation until the required release gates are checked in the checklist.
+This public repository has been created and currently contains release documentation and preliminary third-party notices only.
 
-## One-command PowerShell workflow (1.0.4)
+- The Android APK is **not** committed to Git history.
+- The SHA-256 checksum asset is **not** committed to Git history.
+- No release tag has been created.
+- No GitHub Release or downloadable binary has been published.
 
-Run `Invoke-GravityCourier-ReleaseWorkflow.ps1` from ordinary PowerShell to orchestrate the local APK verification, source dependency report, source asset inventory, Bitdefender UI handoff, optional clean-device ADB test, evidence capture, and guarded GitHub draft creation. See `POWERSHELL-ONLY-WORKFLOW.md`. Android Studio is not required. Administrator rights are not normally required.
+The native Android release is Gravity Courier 1.5.0, package `com.prashant.gravitycourier`, version code 10. The intended release tag is `v1.5.0`.
 
-## Two-stage workflow
+## Release artifact identity
 
-1. Extract this kit.
-2. Run `Prepare-GravityCourier-GitHub-Release.ps1` without switches to verify the APK and synchronize local staging only.
-3. Complete the remaining pre-publication checklist using actual Bitdefender and clean-device test results; have a parent/guardian review the public release decision.
-4. After those checks are genuinely complete, run `Prepare-GravityCourier-GitHub-Release.ps1 -CreatePublicDraftRelease`. It checks the active CLI account, verifies the checklist gates, creates the public binary-only repository, pushes text metadata and tag `v1.5.0`, then attaches the APK and checksum to a draft release.
-5. Review the public repository and draft. The script does not publish the release.
+- APK filename: `GravityCourier-1.5.0-APRXRelease.apk`
+- APK size: `690372` bytes
+- APK SHA-256: `46D269D91F35645F0B31023590FBC14C1702CDF3D1C9542F134B85DAC039AC11`
+- Package: `com.prashant.gravitycourier`
+- Minimum Android: Android 6.0 (API 23)
+- Target Android API: 35
 
-## Important limitations
+These values identify the staged candidate. They do not establish malware safety, compatibility on all devices, or redistribution rights.
 
-- The static audit is not an antivirus scan or security certification.
-- The third-party notices are conservative APK-level findings. Exact artifact versions and the original build's resolved dependency graph still need confirmation from the build records. Artwork/audio/font ownership also remains the release owner's responsibility.
-- The clean-device script requires Android Debug Bridge (`adb.exe`) and one clean compatible Android device or emulator. It never uninstalls an existing copy of Gravity Courier.
-- The GitHub connector does not create repositories or upload release assets. The local script uses Git for Windows and GitHub CLI (`git`, `gh`) on the user's PC.
-- Do not use this kit to bypass a missing security, asset-rights, clean-install, or parent/guardian review gate.
+## Required pre-publication work
 
-## Files
+Before attaching the APK to a GitHub Release:
 
-- `THIRD-PARTY-NOTICES.md` — preliminary notices for embedded third-party runtime code.
-- `LICENSES/Apache-2.0.txt` — Apache License 2.0 text.
-- `LICENSES/BSD-3-Clause-ThreeTenBP.txt` — BSD 3-Clause text for the Kotlin time-package attribution.
-- `APK-STATIC-AUDIT-2026-12-20.md` — internal inspection record; do not add this internal report to the public repository by default.
-- `RELEASE-GATE-STATUS-2026-12-20.md` — what is completed versus still requiring local-device or account action.
-- `Start-Bitdefender-Scan.ps1` — verifies the exact APK hash and opens Explorer with that APK selected for manual Bitdefender scanning. It does not launch or certify the scan.
-- `Run-CleanDevice-InstallTest.ps1` — optional non-destructive ADB installation/launch test.
-- `PUBLISHING-CHECKLIST.md` — release gate record.
+1. Reconcile exact resolved runtime dependencies and versions against the original build records.
+2. Confirm that artwork, UI graphics, fonts, audio and all other assets are original or cleared for redistribution.
+3. Review `THIRD-PARTY-NOTICES.md` and included license texts against those exact dependencies.
+4. Complete a Bitdefender scan of the exact staged APK and retain the result.
+5. Install and launch this exact APK on a clean compatible Android device and complete a manual gameplay smoke test.
+6. Complete owner and parent/guardian review of the public distribution decision and applicable account requirements.
+7. Review the final release notes, tag, repository contents and uploaded assets.
+
+See `PUBLISHING-CHECKLIST.md` for the current gate record.
+
+## Third-party notices and limitations
+
+`THIRD-PARTY-NOTICES.md` is a conservative APK-level preliminary notice, not a complete software bill of materials (SBOM). The APK inspection identified Kotlin runtime namespaces and JetBrains annotation namespaces, but did not prove every exact resolved artifact version or every transitive dependency. The notice explicitly records these limitations.
+
+The APK inventory did not identify image/audio/font-style assets, but that does not prove that all visual or other content is original or that all redistribution permissions are cleared. Asset ownership and rights still require owner review.
+
+The static APK inspection is not an antivirus scan or a security certification.
+
+## Repository contents
+
+This repository is intended to contain only:
+
+- `.gitignore`
+- `README.md`
+- `RELEASE-NOTES-v1.5.0.md`
+- `PUBLISHING-CHECKLIST.md`
+- `THIRD-PARTY-NOTICES.md`
+- `LICENSES/Apache-2.0.txt`
+- `LICENSES/BSD-3-Clause-ThreeTenBP.txt`
+
+Do not commit the APK, checksum asset, Android source, signing keystores, passwords, tokens, local build files, private backups, or unrelated APRX/Gravity Rush projects.
+
+## Intended release delivery
+
+Once every required gate is complete, create tag `v1.5.0` and attach these two files to a **draft** GitHub Release:
+
+- `GravityCourier-1.5.0-APRXRelease.apk`
+- `SHA256SUMS.txt`
+
+Do not commit the binary APK or checksum into Git history. Review the draft by downloading both assets and independently verifying the APK SHA-256 before publishing the release.
+
+No release should be published while any required checklist gate remains unresolved.
