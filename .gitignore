@@ -1,0 +1,14 @@
+# Keep install/build/signing material out of the repository
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+.gradle/
+build/
+release-assets/
+AUDIT/
